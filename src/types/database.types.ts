@@ -981,6 +981,63 @@ export interface Database {
         }
         Relationships: []
       }
+      crisis_reports: {
+        Row: {
+          id: string
+          user_id: string
+          title: string
+          category: string
+          severity: string
+          status: string
+          description: string
+          location: string | null
+          people_affected: number | null
+          assigned_agency: string | null
+          agency_contact_made: boolean
+          evidence_summary: string | null
+          resolution_notes: string | null
+          occurred_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          title: string
+          category: string
+          severity?: string
+          status?: string
+          description: string
+          location?: string | null
+          people_affected?: number | null
+          assigned_agency?: string | null
+          agency_contact_made?: boolean
+          evidence_summary?: string | null
+          resolution_notes?: string | null
+          occurred_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          title?: string
+          category?: string
+          severity?: string
+          status?: string
+          description?: string
+          location?: string | null
+          people_affected?: number | null
+          assigned_agency?: string | null
+          agency_contact_made?: boolean
+          evidence_summary?: string | null
+          resolution_notes?: string | null
+          occurred_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -1012,3 +1069,4 @@ export type AlertThreshold = Database['public']['Tables']['alert_thresholds']['R
 export type EvidenceFile = Database['public']['Tables']['evidence_files']['Row']
 export type ExternalFeed = Database['public']['Tables']['external_feeds']['Row']
 export type HumanAuthorizationLog = Database['public']['Tables']['human_authorization_logs']['Row']
+export type CrisisReport = Database['public']['Tables']['crisis_reports']['Row']
