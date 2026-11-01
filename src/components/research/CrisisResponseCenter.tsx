@@ -23,6 +23,10 @@ import {
 import { supabase } from '../../lib/supabase';
 import { useAuth } from '../../lib/authContext';
 import type { CrisisReport } from '../../lib/database.types';
+import HumanTraffickingModule from './HumanTraffickingModule';
+import FoodSafetyModule from './FoodSafetyModule';
+import GridDownModule from './GridDownModule';
+import RobotAbuseModule from './RobotAbuseModule';
 
 const CATEGORIES = [
   { key: 'human_trafficking', label: 'Human Trafficking', icon: Users, color: 'text-red-400', bg: 'bg-red-900/30', border: 'border-red-700/50' },
@@ -528,7 +532,7 @@ function printReport(report: CrisisReport) {
   win.document.close();
 }
 
-type SubView = 'overview' | 'reports' | 'agencies' | 'grid_down';
+type SubView = 'overview' | 'reports' | 'agencies' | 'grid_down' | 'trafficking' | 'food_safety' | 'robot_abuse';
 
 export default function CrisisResponseCenter() {
   const { session } = useAuth();
@@ -573,8 +577,11 @@ export default function CrisisResponseCenter() {
   const SUB_VIEWS: { id: SubView; label: string }[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'reports', label: 'Crisis Reports' },
+    { id: 'trafficking', label: 'Human Trafficking' },
+    { id: 'food_safety', label: 'Food Safety' },
+    { id: 'grid_down', label: 'Grid-Down Prep' },
+    { id: 'robot_abuse', label: 'Robot Abuse' },
     { id: 'agencies', label: 'Agency Directory' },
-    { id: 'grid_down', label: 'Grid-Down Preparedness' },
   ];
 
   return (
@@ -716,6 +723,12 @@ export default function CrisisResponseCenter() {
         </div>
       )}
 
+      {subView === 'trafficking' && <HumanTraffickingModule />}
+
+      {subView === 'food_safety' && <FoodSafetyModule />}
+
+      {subView === 'robot_abuse' && <RobotAbuseModule />}
+
       {subView === 'agencies' && (
         <div className="space-y-4">
           <div className="bg-slate-800/20 border border-slate-700/40 rounded-xl p-4">
@@ -733,87 +746,7 @@ export default function CrisisResponseCenter() {
         </div>
       )}
 
-      {subView === 'grid_down' && (
-        <div className="space-y-4">
-          <div className="bg-slate-800/20 border border-orange-700/30 rounded-xl p-5">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="p-2 rounded-xl bg-orange-900/30 border border-orange-800/40">
-                <Zap className="w-5 h-5 text-orange-400" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-white">Grid-Down Preparedness</h3>
-                <p className="text-xs text-slate-500 mt-0.5">Continuity planning for total technology failure scenarios</p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="bg-slate-900/40 border border-slate-700/30 rounded-xl p-4">
-                <h4 className="text-xs font-semibold text-slate-200 mb-3 flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-                  Offline Preparedness Checklist
-                </h4>
-                <ul className="space-y-2 text-xs text-slate-400">
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Keep printed copies of agency contacts and crisis reports</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Maintain offline battery-powered radio for emergency broadcasts</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Store critical evidence on local encrypted storage, not cloud-only</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Print this page and keep it with emergency supplies</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Maintain a hand-crank or solar charger for mobile devices</li>
-                  <li className="flex items-start gap-2"><CheckCircle className="w-3 h-3 text-emerald-400 shrink-0 mt-0.5" />Know your local emergency shelter and meeting points</li>
-                </ul>
-              </div>
-
-              <div className="bg-slate-900/40 border border-slate-700/30 rounded-xl p-4">
-                <h4 className="text-xs font-semibold text-slate-200 mb-3 flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-sky-400" />
-                  Critical Offline Contacts
-                </h4>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Emergency Services</span>
-                    <span className="text-emerald-400 font-mono">911</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">FBI</span>
-                    <span className="text-emerald-400 font-mono">1-800-225-5324</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">CDC</span>
-                    <span className="text-emerald-400 font-mono">1-800-232-4636</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">CISA (Cyber/Grid)</span>
-                    <span className="text-emerald-400 font-mono">1-844-674-1825</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">EPA (Environmental)</span>
-                    <span className="text-emerald-400 font-mono">1-800-424-8802</span>
-                  </div>
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="text-slate-400">Disress Helpline</span>
-                    <span className="text-emerald-400 font-mono">1-800-985-5990</span>
-                  </div>
-                </div>
-                <button
-                  onClick={() => window.print()}
-                  className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg bg-sky-900/30 border border-sky-700/50 text-sky-300 text-xs font-medium hover:bg-sky-900/40 transition-all"
-                >
-                  <Printer className="w-3 h-3" />
-                  Print This Page
-                </button>
-              </div>
-            </div>
-
-            <div className="mt-4 bg-amber-900/10 border border-amber-700/30 rounded-xl p-3">
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
-                <p className="text-xs text-amber-400 leading-relaxed">
-                  In a grid-down scenario, this platform may be inaccessible. All crisis reports and agency contacts should be printed ahead of time and stored with emergency supplies. Use the Print button on each report and this page to create physical copies.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      {subView === 'grid_down' && <GridDownModule />}
     </div>
   );
 }
