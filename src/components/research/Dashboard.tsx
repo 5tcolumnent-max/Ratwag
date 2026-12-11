@@ -18,7 +18,6 @@ import {
   Siren,
   ScanLine,
   Flame,
-  Siren,
 } from 'lucide-react';
 import { PrintButton } from '../PrintButton';
 import { useAuth } from '../../lib/authContext';
@@ -47,9 +46,8 @@ import ThreatIntelligence from './ThreatIntelligence';
 import IncidentResponse from './IncidentResponse';
 import VulnerabilityScanner from './VulnerabilityScanner';
 import EnvironmentalHazardMonitor from './EnvironmentalHazardMonitor';
-import CrisisResponseCenter from './CrisisResponseCenter';
 
-type TabId = 'overview' | 'milestones' | 'budget' | 'cost_accounting' | 'documents' | 'telemetry' | 'nist_profile' | 'access_control' | 'forensics' | 'threat_intel' | 'incidents' | 'vulnerabilities' | 'env_hazards' | 'crisis_response';
+type TabId = 'overview' | 'milestones' | 'budget' | 'cost_accounting' | 'documents' | 'telemetry' | 'nist_profile' | 'access_control' | 'forensics' | 'threat_intel' | 'incidents' | 'vulnerabilities' | 'env_hazards';
 
 const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -65,7 +63,6 @@ const TABS: { id: TabId; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'incidents', label: 'Incidents', icon: Siren },
   { id: 'vulnerabilities', label: 'Vulnerabilities', icon: ScanLine },
   { id: 'env_hazards', label: 'Env. Hazards', icon: Flame },
-  { id: 'crisis_response', label: 'Crisis Response', icon: Siren },
 ];
 
 function StatCard({
@@ -606,17 +603,6 @@ export default function Dashboard() {
                   </p>
                 </div>
                 <EnvironmentalHazardMonitor />
-              </div>
-            )}
-            {activeTab === 'crisis_response' && (
-              <div>
-                <div className="mb-6">
-                  <h2 className="text-lg font-bold text-white">Crisis Response Center</h2>
-                  <p className="text-sm text-slate-500 mt-1">
-                    Multi-category crisis logging, agency escalation, and grid-down preparedness
-                  </p>
-                </div>
-                <CrisisResponseCenter />
               </div>
             )}
           </>

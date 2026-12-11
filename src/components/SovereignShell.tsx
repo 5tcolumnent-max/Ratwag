@@ -29,7 +29,6 @@ import {
   AlertTriangle,
   CheckCircle,
   RefreshCw,
-  Siren,
 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../lib/authContext';
@@ -39,10 +38,9 @@ import RoboticsDashboard from './RoboticsDashboard';
 import SafetyScanner from './SafetyScanner';
 import AuditLog from './AuditLog';
 import ConfigPanel from './config/ConfigPanel';
-import CrisisResponseCenter from './research/CrisisResponseCenter';
 import { AudioErrorBoundary } from './AudioErrorBoundary';
 
-type SectionId = 'dashboard' | 'forensic_ai' | 'robotics' | 'safety_scanner' | 'audit_log' | 'config' | 'crisis_response';
+type SectionId = 'dashboard' | 'forensic_ai' | 'robotics' | 'safety_scanner' | 'audit_log' | 'config';
 
 interface NavItem {
   id: SectionId;
@@ -95,13 +93,6 @@ const NAV_ITEMS: NavItem[] = [
     sublabel: 'Preferences & Security',
     accent: 'slate',
   },
-  {
-    id: 'crisis_response',
-    label: 'Crisis Response',
-    icon: Siren,
-    sublabel: 'Multi-Agency Coordination',
-    accent: 'red',
-  },
 ];
 
 const ACCENT_ACTIVE: Record<string, string> = {
@@ -111,7 +102,6 @@ const ACCENT_ACTIVE: Record<string, string> = {
   orange: 'bg-orange-900/20 border-orange-700/30 text-orange-300',
   emerald: 'bg-emerald-900/20 border-emerald-700/30 text-emerald-300',
   slate: 'bg-slate-800/60 border-slate-600/50 text-slate-300',
-  red: 'bg-red-900/40 border-red-700/50 text-red-300',
 };
 
 const ACCENT_INDICATOR: Record<string, string> = {
@@ -121,7 +111,6 @@ const ACCENT_INDICATOR: Record<string, string> = {
   orange: 'bg-orange-400',
   emerald: 'bg-emerald-400',
   slate: 'bg-slate-400',
-  red: 'bg-red-400',
 };
 
 const ACCENT_ICON: Record<string, string> = {
@@ -131,7 +120,6 @@ const ACCENT_ICON: Record<string, string> = {
   orange: 'text-orange-400',
   emerald: 'text-emerald-400',
   slate: 'text-slate-300',
-  red: 'text-red-400',
 };
 
 const SECTION_HEADERS: Record<SectionId, { title: string; sub: string }> = {
@@ -141,7 +129,6 @@ const SECTION_HEADERS: Record<SectionId, { title: string; sub: string }> = {
   safety_scanner: { title: 'Safety Scanner', sub: 'Micro-imagery pathogen detection — bacterial morphology analysis — BSL hazard classification' },
   audit_log: { title: 'Audit Log', sub: 'Federal-nexus activity documentation — all module events logged for transparency and compliance' },
   config: { title: 'Configuration', sub: 'Platform preferences, notification settings, security policies, and data management controls' },
-  crisis_response: { title: 'Crisis Response Center', sub: 'Log, track, and escalate critical incidents — coordinate with agencies for security and unity' },
 };
 
 function StatusBar({ onKillSwitch }: { onKillSwitch: () => void }) {
@@ -948,7 +935,6 @@ export default function SovereignShell() {
           {activeSection === 'safety_scanner' && <AudioErrorBoundary><SafetyScanner /></AudioErrorBoundary>}
           {activeSection === 'audit_log' && <AuditLog />}
           {activeSection === 'config' && <ConfigPanel />}
-          {activeSection === 'crisis_response' && <CrisisResponseCenter />}
         </main>
       </div>
 
