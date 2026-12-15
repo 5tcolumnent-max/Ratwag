@@ -232,6 +232,7 @@ export default function RBACPanel({ session }: Props) {
           <p className="text-xs text-slate-500 uppercase tracking-wider">Role</p>
           <p className="text-base font-bold text-white mt-1">Principal Investigator</p>
           <p className="text-xs text-slate-500 mt-0.5">DOE Phase I — PI Access</p>
+          <p className="text-xs text-slate-500 mt-0.5">PI Badge No. 001</p>
         </div>
         <div className="bg-slate-800/30 border border-slate-700/40 rounded-xl p-4">
           <p className="text-xs text-slate-500 uppercase tracking-wider">Permissions Granted</p>
