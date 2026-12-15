@@ -828,6 +828,7 @@ export default function SovereignShell() {
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] font-medium text-slate-300 truncate">{session?.user?.email}</p>
                 <p className="text-[9px] text-slate-600">Principal Investigator</p>
+                <p className="text-[9px] text-slate-600">PI Badge No. 001</p>
               </div>
             </div>
             <button
